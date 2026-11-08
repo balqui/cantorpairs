@@ -25,6 +25,8 @@ necessary in the local copy of the git repo for `prefscript`:
 from functools import cache
 from math import isqrt       # instead of math.sqrt
 
+from collections import defaultdict
+
 # ~ __version__ = ... moved to __init__.py
 
 @cache
@@ -68,11 +70,33 @@ def tup_i(nums):
     the reversed nature of the encoding needs to 
     expand it into a sequence;
     end of sequence (= empty sequence) encoded 
-    by 0 in its role of # nil, out of dotted pair range
+    by 0 in its role of nil, out of dotted pair range;
+    NOTE: nums might allow already a reversed w/o cast to tuple!
     '''
     t = 0 
     for i in reversed(tuple(nums)):
         t = dp(i, t)
+    return t
+
+def sq_tup_i(nums):
+    '''
+    nums expected to be an iterable here;
+    the reversed nature of the encoding needs to 
+    expand it into a sequence;
+    end of sequence (= empty sequence) encoded 
+    by 0 in its role of nil, out of dotted pair range;
+    NOTE: nums might allow already a reversed w/o cast to tuple!
+    '''
+    t = Sq()
+    if ('__reverse__' not in nums.__dir__()
+     or '__len__' not in nums.__dir__()):
+        "needs materialization"
+        nums = tuple(nums)
+    p = len(nums) - 1
+    for i in reversed(nums):
+        if i != 0:
+            t[p] = i
+        p -= 1
     return t
 
 @cache
@@ -111,3 +135,10 @@ def seq(z):
         z = pr_R(z)
     return ls
 
+class Sq(defaultdict):
+
+	def __init__(self):
+		defaultdict.__init__(self, int)
+		int_equiv = None
+
+# ~ print(sq_tup_i(range(-3, 3)))

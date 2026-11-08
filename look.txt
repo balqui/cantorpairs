@@ -29,3 +29,13 @@ From script (offers my/rec/trec):
 
 El resto no importan cantorpairs o sólo traen ensure
 
+===
+
+A bit of timing: Build sequence of L elements via
+  cp.tup_i(list(range(L))) 
+Then, seconds per L:
+
+# L:  18    21    24    27
+# t: 0.03  0.95  28.3  845.2
+
+(sounds like exponential... t(i) ~= 29*t(i-1)... )
