@@ -76,6 +76,7 @@ def tup_i(nums):
     t = 0 
     for i in reversed(tuple(nums)):
         t = dp(i, t)
+    # ~ print(f"{seq(t)} {t}")
     return t
 
 def sq_tup_i(nums):
@@ -88,9 +89,12 @@ def sq_tup_i(nums):
     NOTE: nums might allow already a reversed w/o cast to tuple!
     '''
     t = Sq()
-    if ('__reverse__' not in nums.__dir__()
-     or '__len__' not in nums.__dir__()):
+    print(type(nums))
+    print(dir(nums))
+    if ('__reversed__' not in nums.__dir__()
+         or '__len__' not in nums.__dir__()):
         "needs materialization"
+        print("Materializing first...")
         nums = tuple(nums)
     p = len(nums) - 1
     for i in reversed(nums):

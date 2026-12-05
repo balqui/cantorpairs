@@ -25,7 +25,7 @@ def run_tests():
     print("\n--- 3. Sequence Update Benchmark ---")
     start = time.time()
     L = 27
-    s = cp.sq_tup_i(list(range(L))) # Build sequence of L elements
+    s = cp.sq_tup_i(range(L)) # Build sequence of L elements
     # ~ for i in range(100):
         # ~ s = cp.update(s, i, i * 2)
     elapsed = time.time() - start

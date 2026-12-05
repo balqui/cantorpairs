@@ -38,4 +38,4 @@ Then, seconds per L:
 # L:  18    21    24    27
 # t: 0.03  0.95  28.3  845.2
 
-(sounds like exponential... t(i) ~= 29*t(i-1)... )
+(sounds like exponential... t(i) ~= 29*t(i-3), t(i) ~= O((3.15)^i)... )
