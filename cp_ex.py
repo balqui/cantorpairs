@@ -7,14 +7,14 @@ Ancillary functions for the Partial Recursive Functions lab.
 Examples of usage of pairing and tupling.
 '''
 
-import src.cantorpairs as cp
+import cantorpairs as cp
 
 for i in range(4):
   for j in range(4):
     print(i, j, cp.dp(i, j))
 
-for i in range(90, 100):
-  print(cp.pr_L(i), cp.pr_R(i), cp.dp(cp.pr_L(i), cp.pr_R(i)), i) 
+# ~ for i in range(90, 100):
+  # ~ print(cp.pr_L(i), cp.pr_R(i), cp.dp(cp.pr_L(i), cp.pr_R(i)), i) 
 
 t = cp.tup_e(4, 7, 56, 101)
 for i in range(5):
@@ -35,8 +35,8 @@ while t:
     print(t, cp.pr_L(t))
     t = cp.pr_R(t)
 
-cp.Ensure().that('a' == 'a', "'a' is OK")
-z = 54321
-print(f"Sequence {z} is {cp.seq(z)}")
-cp.Ensure().that('a' == 'b', "'a' is not 'b'")
+# ~ cp.Ensure().that('a' == 'a', "'a' is OK")
+# ~ z = 54321
+# ~ print(f"Sequence {z} is {cp.seq(z)}")
+# ~ cp.Ensure().that('a' == 'b', "'a' is not 'b'")
 
