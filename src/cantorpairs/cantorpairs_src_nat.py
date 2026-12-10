@@ -35,7 +35,7 @@ class nat(list):
 	keep making many copies.
 	'''
 	def __init__(self, v = 0):
-		self = list()
+		super().__init__()
 		self.append(v)
 
 	def __int__(self):
@@ -45,14 +45,14 @@ class nat(list):
 		return self[0]
 
 	def __add__(self, other):
-		return nat(int(self) + int(v))
+		return nat(int(self) + int(other))
 
 	def __mul__(self, other):
-		return nat(int(self) * int(v))
+		return nat(int(self) * int(other))
 
 	def __sub__(self, other):
 		"allows for negatives for the time being"
-		return nat(int(self) - int(v))
+		return nat(int(self) - int(other))
 
 
 def nil():
@@ -232,21 +232,21 @@ def seq(z):
 
 
 if __name__ == "__main__":
-    assert unpair(0) == (0, 0)
-    assert unpair(1) == (0, 0)
+    assert unpair(0) == (nat(0), nat(0))
+    assert unpair(1) == (nat(0), nat(0))
 
     # 1. Exhaustive surjectivity check on z = 1..100,000
     # ~ for z in range(1, 100_001):
     for z in range(1, 4):
         x, y = unpair(z)
         print(z, "= (", x, y, ") ...", dp(x, y))
-        assert x >= 0 and y >= 0
+        assert int(x) >= 0 and int(y) >= 0
         assert int(dp(x, y)) == z, f"Failed at z={z}: {(x, y)}"
 
     # 2. Grid injectivity check on [0, 300)^2
     for x in range(300):
         for y in range(300):
-            assert unpair(dp(x, y)) == (x, y), f"Failed at {(x, y)}"
+            assert unpair(dp(x, y)) == (nat(x), nat(y)), f"Failed at {(x, y)}"
 
     # 3. Left-nested AND right-nested sequence test (simulating [triple, pc, output, input, program])
     prog = 0
@@ -256,8 +256,8 @@ if __name__ == "__main__":
     for ch in range(500):
         out = dp(ch, out)
         state = dp(3, dp(ch, dp(out, dp(0, prog))))
-        assert unpair(state)[0] == 3
-    assert state.bit_length() < 15_000  # ~13 KB total, zero exponential blowup
-    print(f"All checks passed. Packed state size: {state.bit_length()} bits.")
+        assert unpair(state)[0] == nat(3)
+    assert int(state).bit_length() < 15_000  # ~13 KB total, zero exponential blowup
+    print(f"All checks passed. Packed state size: {int(state).bit_length()} bits.")
 
 
